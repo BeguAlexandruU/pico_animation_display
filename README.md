@@ -191,6 +191,7 @@ This project includes animations from various sources. Please respect original a
 ## References
 
 - [Flipper Animation Guide](https://flipper.wiki/tutorials/Animation_guide_meta/Meta_settings_guide/)
+- [Flipper Animation Manager](https://github.com/Ooggle/FlipperAnimationManager)
 - [1-Bit OLED Art Gallery](https://www.moonbench.xyz/projects/1-bit-oled-art-gallery/)
 - [Animations for Flipper Zero](https://github.com/Kf637/Animations-for-Flipper-Zero?tab=readme-ov-file)
 - [FZ Graphics - Flipper Graphics Resources](https://github.com/Kuronons/FZ_graphics#links-of-interest--flipper-graphics)

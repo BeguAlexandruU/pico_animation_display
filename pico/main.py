@@ -1,6 +1,5 @@
 from machine import Pin, I2C
 from lib.ssd1306 import SSD1306_I2C
-from lib.picozero import Button
 import framebuf
 import time
 import re
@@ -8,7 +7,6 @@ import random
 
 WIDTH = 128
 HEIGHT = 64
-ANIMATION_COUNT = 0
 
 display = None
 btn_next = None
@@ -19,15 +17,17 @@ animation_frames_order = []
 animation_frame_delay = 0
 
 def setup():
-    global display, btn_frw, btn_bkw, ANIMATION_COUNT
+    global display, btn_next
 
     # initialize display and buttons
     i2c = I2C(1, scl = Pin(27), sda = Pin(26), freq=400000)
     display = SSD1306_I2C(WIDTH, HEIGHT, i2c)
-    btn_next = Button(8)
+    btn_next = Pin(8, Pin.IN, Pin.PULL_UP)
 
     # button event handlers
-    btn_next.when_released = set_next_animation
+    # btn_next.when_released = set_next_animation
+    btn_next.irq(trigger=Pin.IRQ_FALLING, handler=set_next_animation)
+
   
 def parse_manifest():
     global animations_list
@@ -42,7 +42,7 @@ def parse_manifest():
       if m:
           # Remove \r and add /rootdir/ prefix
           clean_name = m.group(1).strip('\r\n')  # removes \r and \n safely
-          animations_list.append('/ani_col_test2/' + clean_name)
+          animations_list.append('/dolphin_selected_min/' + clean_name)
 
 def parse_meta(animation_dir):
     global animation_frames_order, animation_frame_delay
@@ -73,6 +73,9 @@ def load_frames(animation_name):
             f.readline() # Magic number
             f.readline() # Dimensions
             data = bytearray(f.read())
+        
+        for i in range(len(data)):
+            data[i] ^= 0xFF 
         fbuf = framebuf.FrameBuffer(data, 128, 64, framebuf.MONO_HLSB) #adjust accordingly the width and height
         animation_frames.append(fbuf)
 
@@ -80,7 +83,7 @@ def load_animation(animation_name):
     parse_meta(animation_name)
     load_frames(animation_name)
 
-def set_next_animation():
+def set_next_animation(pin):
     global animations_list
   
     rand = random.randint(0, len(animations_list)-1)
@@ -88,8 +91,7 @@ def set_next_animation():
 
 def animation_loop():
     global animation_frames, animation_frame_delay, animation_frames_order
-    while True:
-        
+    while True: 
         for frame_index in animation_frames_order:
             try:
                 frame = animation_frames[frame_index]
@@ -104,6 +106,7 @@ setup()
 parse_manifest()
 load_animation(animations_list[0])
 animation_loop()
+
 
 
 
