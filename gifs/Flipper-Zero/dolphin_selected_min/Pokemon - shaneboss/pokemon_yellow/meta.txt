@@ -1,0 +1,6 @@
+Width: 124
+Height: 64
+Passive frames: 2
+Active frames: 0
+Frames order: 0 1
+Frame rate: 6

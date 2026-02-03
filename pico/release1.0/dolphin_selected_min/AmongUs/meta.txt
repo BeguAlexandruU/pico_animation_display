@@ -1,0 +1,4 @@
+Width: 128
+Height: 64
+Frames order: 0 1 2 3 4 5
+Frame rate: 16
